@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Expense Tracker</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="item"><br>
+        <input type="number" name="amount" placeholder="price"><br>
+        <button type="submit">submit</button>
+    </form>
+
+    <h2>{{ total }}</h2>
+    
+    <ul>
+        {% for expense in expenses %}
+            <p>{{ expense.title }} - {{ expense.amount }}</p>
+        {% endfor %}
+    </ul>
+</body>
+</html>
